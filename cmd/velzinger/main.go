@@ -54,5 +54,7 @@ func main() {
 	fmt.Println("  Canales:       http://localhost:8080/canales")
 	fmt.Println("  Transmisiones: http://localhost:8080/transmisiones")
 	fmt.Println("  Seguimientos: http://localhost:8080/seguimientos")
-	http.ListenAndServe(":8080", servidor.Rutas())
+	if err := http.ListenAndServe(":8080", servidor.Rutas()); err != nil {
+		fmt.Println("Error al iniciar el servidor:", err)
+	}
 }

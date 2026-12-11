@@ -19,6 +19,10 @@ func Connect() (*sql.DB, error) {
 		return nil, fmt.Errorf("error al conectar con SQLite: %w", err)
 	}
 
+	// SQLite aplica PRAGMA foreign_keys solo a la conexión donde se ejecuta;
+	// con una sola conexión las claves foráneas siempre quedan activas.
+	db.SetMaxOpenConns(1)
+
 	// SQLite no aplica claves foráneas a menos que se activen.
 	if _, err = db.Exec("PRAGMA foreign_keys = ON"); err != nil {
 		db.Close()
