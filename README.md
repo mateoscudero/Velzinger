@@ -85,7 +85,30 @@ VELZINGER/
 ├── go.mod
 ├── go.sum
 ├── README.md
+└── .gitignore
+`````
+`````
 
+Sin esa línea de cierre, la sección "Responsabilidad de cada capa" y lo que sigue se ven como si fueran parte del dibujo de carpetas.
+
+**3. Falta la visión del futuro.** El README solo la menciona en el tema (línea 8). Agrega esto al final:
+
+`````markdown
+## Visión del futuro
+
+La visualización del futuro basada en las tecnologías del proyecto (Go, servicios web, JSON y SQLite)
+se presenta en la presentación del proyecto.
+`````
+
+**Cómo comprobarlo:** después de subir, abre el README en GitHub y mira que las secciones tengan su formato normal, sin texto gris de código en medio.
+
+`````
+git add .
+git commit -m "Corrijo formato del README"
+git push
+`````
+
+Con eso el repositorio queda listo. Lo que falta entregar es la **presentación** y el **video**. Con el tiempo que queda, ¿te armo la presentación en PowerPoint ahora?
 ### Responsabilidad de cada capa
 
 - **domain:** contiene las entidades, sus atributos, validaciones, reglas y errores del dominio.
