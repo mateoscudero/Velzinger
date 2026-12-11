@@ -53,5 +53,6 @@ func main() {
 	fmt.Println("  Videojuegos:   http://localhost:8080/videojuegos")
 	fmt.Println("  Canales:       http://localhost:8080/canales")
 	fmt.Println("  Transmisiones: http://localhost:8080/transmisiones")
+	fmt.Println("  Seguimientos: http://localhost:8080/seguimientos")
 	http.ListenAndServe(":8080", servidor.Rutas())
 }

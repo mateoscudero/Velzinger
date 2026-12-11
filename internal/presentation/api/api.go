@@ -260,6 +260,90 @@ func (a *API) seguimientosDeUsuario(w http.ResponseWriter, r *http.Request) {
 
 // ---------- Página de inicio ----------
 
+// ---------- DELETE por ID ----------
+
+// eliminarPorID evita repetir código: lee el {id} de la URL y llama a la función de borrado.
+func eliminarPorID(eliminar func(id int) error, mensaje string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		id, err := strconv.Atoi(r.PathValue("id"))
+		if err != nil || id <= 0 {
+			http.Error(w, "ID inválido", http.StatusBadRequest)
+			return
+		}
+		if err := eliminar(id); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]string{"mensaje": mensaje})
+	}
+}
+
+// ---------- Servicios extra: PUT, PATCH y DELETE ----------
+
+// PUT /usuarios/{id}: edita nombre y correo de un usuario.
+func (a *API) actualizarUsuario(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.Atoi(r.PathValue("id"))
+	if err != nil || id <= 0 {
+		http.Error(w, "ID inválido", http.StatusBadRequest)
+		return
+	}
+	var in struct {
+		Nombre string `json:"nombre"`
+		Correo string `json:"correo"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
+		http.Error(w, "JSON inválido", http.StatusBadRequest)
+		return
+	}
+	if err := a.usuarios.Actualizar(id, in.Nombre, in.Correo); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"mensaje": "usuario actualizado"})
+}
+
+// PATCH /canales/{id}/estado: activa o suspende un canal.
+func (a *API) cambiarEstadoCanal(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.Atoi(r.PathValue("id"))
+	if err != nil || id <= 0 {
+		http.Error(w, "ID inválido", http.StatusBadRequest)
+		return
+	}
+	var in struct {
+		Estado string `json:"estado"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
+		http.Error(w, "JSON inválido", http.StatusBadRequest)
+		return
+	}
+	if err := a.canales.CambiarEstado(id, in.Estado); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"mensaje": "estado del canal actualizado"})
+}
+
+// DELETE /seguimientos: un usuario deja de seguir un canal.
+func (a *API) dejarDeSeguir(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		IDUsuario int `json:"id_usuario"`
+		IDCanal   int `json:"id_canal"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
+		http.Error(w, "JSON inválido", http.StatusBadRequest)
+		return
+	}
+	if err := a.seguimientos.DejarDeSeguir(in.IDUsuario, in.IDCanal); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{"mensaje": "dejaste de seguir el canal"})
+}
+
 func (a *API) inicio(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Write([]byte(`<h1>VELZINGER - Sistema de gestión de streaming de videojuegos</h1>
@@ -281,14 +365,21 @@ func (a *API) Rutas() http.Handler {
 	m.HandleFunc("GET /{$}", a.inicio)
 	m.HandleFunc("GET /usuarios", a.listarUsuarios)
 	m.HandleFunc("POST /usuarios", a.crearUsuario)
+	m.HandleFunc("PUT /usuarios/{id}", a.actualizarUsuario)
+	m.HandleFunc("DELETE /usuarios/{id}", eliminarPorID(a.usuarios.Eliminar, "usuario eliminado"))
 	m.HandleFunc("GET /videojuegos", a.listarVideojuegos)
 	m.HandleFunc("POST /videojuegos", a.crearVideojuego)
+	m.HandleFunc("DELETE /videojuegos/{id}", eliminarPorID(a.videojuegos.Eliminar, "videojuego eliminado"))
 	m.HandleFunc("GET /canales", a.listarCanales)
 	m.HandleFunc("POST /canales", a.crearCanal)
+	m.HandleFunc("PATCH /canales/{id}/estado", a.cambiarEstadoCanal)
+	m.HandleFunc("DELETE /canales/{id}", eliminarPorID(a.canales.Eliminar, "canal eliminado"))
 	m.HandleFunc("GET /transmisiones", a.listarTransmisiones)
 	m.HandleFunc("POST /transmisiones", a.programarTransmision)
+	m.HandleFunc("DELETE /transmisiones/{id}", eliminarPorID(a.transmisiones.Eliminar, "transmisión eliminada"))
 	m.HandleFunc("GET /seguimientos", a.listarSeguimientos)
 	m.HandleFunc("POST /seguimientos", a.seguirCanal)
+	m.HandleFunc("DELETE /seguimientos", a.dejarDeSeguir)
 	m.HandleFunc("GET /usuarios/{id}/seguimientos", a.seguimientosDeUsuario)
 	return m
 }
