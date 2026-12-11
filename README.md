@@ -84,9 +84,9 @@ VELZINGER/
 │
 ├── go.mod
 ├── go.sum
-├── README.md
-└── velzinger.db
-```
+├── README.md``
+
+
 
 ### Responsabilidad de cada capa
 
@@ -222,8 +222,7 @@ Verifican el comportamiento de las entidades y sus reglas de negocio, incluyendo
 Ubicación:
 
 ```text
-internal/infrastructure/database/integracion_test.go
-```
+```internal/infrastructure/database/pruebasintegracion_test.go
 
 Comprueban la interacción entre los componentes del sistema y la base de datos SQLite, verificando operaciones de persistencia.
 
