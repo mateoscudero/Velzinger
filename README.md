@@ -84,9 +84,9 @@ VELZINGER/
 │
 ├── go.mod
 ├── go.sum
-├── README.md``
+├── README.md
 
-
+gi
 
 ### Responsabilidad de cada capa
 
