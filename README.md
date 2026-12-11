@@ -22,11 +22,6 @@ Aprender a utilizar el lenguaje de programación Go mediante el desarrollo de un
 de streaming de videojuegos aplicando programación orientada a objetos, una base de datos SQLite
 y servicios web que serializan la información en formato JSON.
 
-**servicios web (REST)** que responden en formato **JSON**.
-**menú por consola**.
-
-Ambas formas usan la misma base de datos y reutilizan los mismos servicios con las reglas de negocio.
-
 ## Tecnologías
 
 - Lenguaje **Go**
@@ -131,4 +126,3 @@ el servicio responde con el código HTTP **400** y un mensaje explicativo.
 
 ## Visión del futuro
 
-(Aquí va la explicación de la visualización del futuro.)
