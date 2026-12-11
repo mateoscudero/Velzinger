@@ -1,128 +1,291 @@
 # VELZINGER – Sistema de Gestión de Streaming de Videojuegos
 
-# Evaluación en Contacto con el Docente
-## El impacto de las nuevas tecnologías en la sociedad: visualización del futuro
+Sistema desarrollado en **Go** para gestionar usuarios, videojuegos, canales de streaming, transmisiones y seguimientos. El proyecto aplica principios de programación orientada a objetos, arquitectura por capas, persistencia con SQLite y servicios web mediante una API REST que intercambia información en formato JSON.
 
-### Datos del grupo
+## Información del proyecto
+
+- **Materia:** Programación Orientada a Objetos
+- **Tema:** El impacto de las nuevas tecnologías en la sociedad: visualización del futuro
+- **Fecha:** 13 de diciembre de 2026
+
+### Integrantes
 
 - Mateo Valentín Escudero Ramos
 - John Alexander Cabrera Ludeña
 - Nicole Angelina Sani Giordano
 - Justin Enrique Velásquez Lino
 
-**Materia:** Programación Orientada a Objetos
+## Objetivo
 
-**Fecha:** 13 de diciembre de 2026
+Aplicar los conocimientos del lenguaje Go y los principios de programación orientada a objetos mediante el desarrollo de un sistema de gestión de streaming de videojuegos. La aplicación permite administrar información, aplicar reglas de negocio, almacenar datos en SQLite y ofrecer funcionalidades mediante una API REST.
 
----
+## Tecnologías utilizadas
 
-## Objetivo del programa
+- **Go:** lenguaje principal de programación.
+- **SQLite:** almacenamiento persistente de la información.
+- **net/http:** implementación del servidor y las rutas HTTP.
+- **encoding/json:** serialización y deserialización de datos JSON.
+- **testing:** desarrollo y ejecución de pruebas automatizadas.
 
-Aprender a utilizar el lenguaje de programación Go mediante el desarrollo de un sistema de gestión
-de streaming de videojuegos aplicando programación orientada a objetos, una base de datos SQLite
-y servicios web que serializan la información en formato JSON.
+## Arquitectura del proyecto
 
-## Tecnologías
+El proyecto está organizado por capas para separar las responsabilidades y facilitar su mantenimiento.
 
-- Lenguaje **Go**
-- Base de datos **SQLite** (`velzinger.db`, se crea sola al ejecutar)
-- Servicios web con `net/http` y serialización **JSON** con `encoding/json`
+```text
+VELZINGER/
+│
+├── cmd/
+│   └── velzinger/
+│       └── main.go
+│
+├── internal/
+│   ├── domain/
+│   │   ├── canal.go
+│   │   ├── errores.go
+│   │   ├── seguimiento.go
+│   │   ├── transmision.go
+│   │   ├── usuario.go
+│   │   ├── videojuego.go
+│   │   └── pruebasunitarias_test.go
+│   │
+│   ├── application/
+│   │   ├── canal_service.go
+│   │   ├── password.go
+│   │   ├── seguimiento_service.go
+│   │   ├── transmision_service.go
+│   │   ├── usuario_service.go
+│   │   └── videojuego_service.go
+│   │
+│   ├── infrastructure/
+│   │   └── database/
+│   │       ├── canal_repo.go
+│   │       ├── database.go
+│   │       ├── errores.go
+│   │       ├── seguimiento_repo.go
+│   │       ├── transmision_repo.go
+│   │       ├── usuario_repo.go
+│   │       ├── videojuego_repo.go
+│   │       └── pruebasintegracion_test.go
+│   │
+│   ├── presentation/
+│   │   ├── api/
+│   │   │   └── api.go
+│   │   ├── canal_menu.go
+│   │   ├── consola.go
+│   │   ├── menu.go
+│   │   ├── seguimiento_menu.go
+│   │   ├── transmision_menu.go
+│   │   ├── usuario_menu.go
+│   │   └── videojuego_menu.go
+│   │
+│   └── pruebas-de-aceptacion/
+│       ├── concurrencia_test.go
+│       └── pruebas_aceptacion_test.go
+│
+├── go.mod
+├── go.sum
+├── README.md
+└── velzinger.db
+```
 
-## Arquitectura por capas
+### Responsabilidad de cada capa
 
-| Carpeta | Responsabilidad |
-|---|---|
-| `internal/domain` | Entidades con campos privados (encapsulación), validaciones y errores propios |
-| `internal/application` | Servicios con las reglas de negocio; trabajan con interfaces de repositorio |
-| `internal/infrastructure/database` | Repositorios SQLite |
-| `internal/presentation` | Menú por consola |
-| `internal/presentation/api` | Servicios web y estructuras JSON (DTO) |
+- **domain:** contiene las entidades, sus atributos, validaciones, reglas y errores del dominio.
+- **application:** contiene los servicios y casos de uso que coordinan las operaciones del sistema.
+- **infrastructure/database:** implementa la conexión con SQLite y las operaciones de persistencia.
+- **presentation:** contiene la interfaz de consola.
+- **presentation/api:** implementa las rutas HTTP y el intercambio de información mediante JSON.
+- **pruebas-de-aceptacion:** contiene pruebas que verifican el funcionamiento del sistema desde la perspectiva de sus principales operaciones.
 
-El menú de consola y los servicios web son dos formas de presentar el sistema y llaman a los
-mismos servicios de la capa de aplicación, por lo que las reglas de negocio no se duplican.
+La aplicación de consola y la API utilizan los servicios de la capa de aplicación, evitando duplicar las reglas de negocio.
+
+## Principios de programación orientada a objetos
+
+En el desarrollo se aplican los siguientes principios:
+
+- **Encapsulamiento:** los atributos de las entidades se mantienen protegidos y se controlan mediante métodos.
+- **Abstracción:** se utilizan interfaces para separar las operaciones de negocio de los detalles de almacenamiento.
+- **Modularidad:** el sistema se divide en paquetes con responsabilidades específicas.
+- **Separación de responsabilidades:** cada capa cumple una función dentro de la aplicación.
 
 ## Funcionalidades principales
 
-- **Usuarios:** registro con contraseña protegida (nunca se muestra en el JSON), listado, edición y eliminación.
-- **Videojuegos:** catálogo de juegos que se pueden transmitir.
-- **Canales:** cada canal pertenece a un usuario y puede estar activo o suspendido.
-- **Transmisiones:** se programan en un canal activo, con un videojuego y una fecha.
-- **Seguimientos:** un usuario puede seguir canales de otros; no puede seguir el suyo ni seguir el mismo canal dos veces.
+### Usuarios
+- Registrar usuarios.
+- Consultar usuarios.
+- Editar información.
+- Eliminar usuarios.
+- Validar información y evitar correos duplicados.
 
-## Cómo ejecutarlo
+### Videojuegos
+- Registrar videojuegos.
+- Consultar el catálogo.
+- Eliminar videojuegos.
+
+### Canales
+- Crear canales asociados a usuarios.
+- Consultar canales.
+- Actualizar información.
+- Cambiar el estado entre activo y suspendido.
+- Eliminar canales.
+
+### Transmisiones
+- Programar transmisiones.
+- Consultar transmisiones.
+- Eliminar transmisiones.
+- Aplicar reglas de negocio para su programación.
+
+### Seguimientos
+- Seguir canales.
+- Consultar seguimientos.
+- Eliminar seguimientos.
+- Evitar seguimientos duplicados y que un usuario siga su propio canal.
+
+## Instalación y ejecución
+
+### Requisitos
+
+- Tener instalado Go.
+- Tener Git para clonar el repositorio.
+- Contar con las dependencias del proyecto.
+
+### Clonar el repositorio
 
 ```bash
-# Servicios web (abrir http://localhost:8080)
-go run ./cmd/velzinger
+git clone https://github.com/mateoscudero/Velzinger.git
+cd Velzinger
+```
 
-# Menú por consola
+### Descargar dependencias
+
+```bash
+go mod tidy
+```
+
+### Ejecutar la aplicación
+
+Para iniciar el servidor:
+
+```bash
+go run ./cmd/velzinger
+```
+
+El servidor utiliza el puerto `8080`.
+
+Para ejecutar la interfaz de consola:
+
+```bash
 go run ./cmd/velzinger consola
 ```
 
-## Servicios web (JSON)
+## API REST
 
-El proyecto expone **18 servicios web** con los métodos HTTP `GET`, `POST`, `PUT`, `PATCH` y `DELETE`.
+La aplicación dispone de los siguientes endpoints:
 
-| # | Método | Ruta | Función |
-|---|---|---|---|
-| 1 | GET | `/usuarios` | Listar usuarios |
-| 2 | POST | `/usuarios` | Registrar un usuario |
-| 3 | PUT | `/usuarios/{id}` | Editar nombre y correo de un usuario |
-| 4 | DELETE | `/usuarios/{id}` | Eliminar un usuario |
-| 5 | GET | `/videojuegos` | Listar videojuegos |
-| 6 | POST | `/videojuegos` | Crear un videojuego |
-| 7 | DELETE | `/videojuegos/{id}` | Eliminar un videojuego |
-| 8 | GET | `/canales` | Listar canales |
-| 9 | POST | `/canales` | Crear un canal |
-| 10 | PATCH | `/canales/{id}/estado` | Activar o suspender un canal |
-| 11 | DELETE | `/canales/{id}` | Eliminar un canal |
-| 12 | GET | `/transmisiones` | Listar transmisiones |
-| 13 | POST | `/transmisiones` | Programar una transmisión |
-| 14 | DELETE | `/transmisiones/{id}` | Eliminar una transmisión |
-| 15 | GET | `/seguimientos` | Listar todos los seguimientos |
-| 16 | POST | `/seguimientos` | Seguir un canal |
-| 17 | DELETE | `/seguimientos` | Dejar de seguir un canal |
-| 18 | GET | `/usuarios/{id}/seguimientos` | Canales que sigue un usuario |
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/usuarios` | Consultar usuarios |
+| POST | `/usuarios` | Registrar usuario |
+| PUT | `/usuarios/{id}` | Editar usuario |
+| DELETE | `/usuarios/{id}` | Eliminar usuario |
+| GET | `/videojuegos` | Consultar videojuegos |
+| POST | `/videojuegos` | Registrar videojuego |
+| DELETE | `/videojuegos/{id}` | Eliminar videojuego |
+| GET | `/canales` | Consultar canales |
+| POST | `/canales` | Registrar canal |
+| PATCH | `/canales/{id}/estado` | Cambiar estado del canal |
+| DELETE | `/canales/{id}` | Eliminar canal |
+| GET | `/transmisiones` | Consultar transmisiones |
+| POST | `/transmisiones` | Programar transmisión |
+| DELETE | `/transmisiones/{id}` | Eliminar transmisión |
+| GET | `/seguimientos` | Consultar seguimientos |
+| POST | `/seguimientos` | Registrar seguimiento |
+| DELETE | `/seguimientos` | Eliminar seguimiento |
+| GET | `/usuarios/{id}/seguimientos` | Consultar seguimientos de un usuario |
 
-La página de inicio (`GET /`) muestra enlaces a los servicios de consulta.
+## Pruebas automatizadas
 
-### Ejemplos de uso (PowerShell)
+El proyecto incluye diferentes niveles de pruebas para verificar el comportamiento de sus componentes.
+
+### 1. Pruebas unitarias
+
+Ubicación:
+
+```text
+internal/domain/pruebasunitarias_test.go
+```
+
+Verifican el comportamiento de las entidades y sus reglas de negocio, incluyendo usuarios, videojuegos, canales, transmisiones y seguimientos.
+
+### 2. Pruebas de integración
+
+Ubicación:
+
+```text
+internal/infrastructure/database/integracion_test.go
+```
+
+Comprueban la interacción entre los componentes del sistema y la base de datos SQLite, verificando operaciones de persistencia.
+
+### 3. Pruebas de aceptación
+
+Ubicación:
+
+```text
+internal/pruebas-de-aceptacion/pruebas_aceptacion_test.go
+```
+
+Verifican flujos principales de funcionamiento y reglas de negocio del sistema.
+
+### 4. Pruebas de concurrencia
+
+Ubicación:
+
+```text
+internal/pruebas-de-aceptacion/concurrencia_test.go
+```
+
+Comprueban el comportamiento del registro de usuarios ante solicitudes concurrentes. Se prueban registros simultáneos con correos diferentes y el intento de registrar varias veces un mismo correo.
+
+### Ejecutar las pruebas
+
+Para ejecutar todas las pruebas:
+
+```bash
+go test ./... -v
+```
+
+Para ejecutar las pruebas de concurrencia:
+
+```bash
+go test ./internal/pruebas-de-aceptacion -run Concurrentes -v
+```
+
+Para ejecutar las pruebas con el detector de condiciones de carrera:
+
+```bash
+go test -race ./internal/pruebas-de-aceptacion -v
+```
+
+En Windows, la opción `-race` requiere un compilador C compatible y CGO habilitado. Si utilizas MSYS2 UCRT64, puedes configurar temporalmente PowerShell así:
 
 ```powershell
-# Crear datos (POST)
-Invoke-RestMethod -Method Post -Uri http://localhost:8080/usuarios -ContentType "application/json" -Body '{"nombre":"Ana","correo":"ana@correo.com","password":"123456"}'
-
-Invoke-RestMethod -Method Post -Uri http://localhost:8080/videojuegos -ContentType "application/json" -Body '{"nombre":"Zelda","genero":"Aventura","descripcion":"Clasico de Nintendo"}'
-
-Invoke-RestMethod -Method Post -Uri http://localhost:8080/canales -ContentType "application/json" -Body '{"id_usuario":1,"nombre":"Mateo Gamer","descripcion":"Juegos retro"}'
-
-Invoke-RestMethod -Method Post -Uri http://localhost:8080/transmisiones -ContentType "application/json" -Body '{"id_canal":1,"id_videojuego":1,"titulo":"Primer directo","fecha":"2026-12-20"}'
-
-Invoke-RestMethod -Method Post -Uri http://localhost:8080/seguimientos -ContentType "application/json" -Body '{"id_usuario":3,"id_canal":1}'
-
-# Editar (PUT)
-Invoke-RestMethod -Method Put -Uri http://localhost:8080/usuarios/3 -ContentType "application/json" -Body '{"nombre":"Luis Mora","correo":"luismtr@gmail.com"}'
-
-# Cambiar el estado de un canal (PATCH)
-Invoke-RestMethod -Method Patch -Uri http://localhost:8080/canales/1/estado -ContentType "application/json" -Body '{"estado":"suspendido"}'
-
-# Eliminar (DELETE)
-Invoke-RestMethod -Method Delete -Uri http://localhost:8080/seguimientos -ContentType "application/json" -Body '{"id_usuario":3,"id_canal":1}'
-Invoke-RestMethod -Method Delete -Uri http://localhost:8080/videojuegos/3
+$env:Path = "C:\msys64\ucrt64\bin;" + $env:Path
+$env:CGO_ENABLED = "1"
 ```
 
-### Ejemplo de respuesta
+## Resultados de las pruebas
 
-`GET /canales`
+Durante el desarrollo se ejecutaron pruebas unitarias, de integración, de aceptación y de concurrencia.
 
-```json
-[{"id":1,"id_usuario":1,"nombre":"Mateogaming","descripcion":"Canal de videojuegos","estado":"activo"}]
-```
+Las pruebas implementadas permitieron comprobar las reglas de negocio, las operaciones con SQLite y el comportamiento del registro de usuarios ante operaciones simultáneas.
 
-### Manejo de errores
+El detector de condiciones de carrera también se ejecutó mediante la opción `-race` de Go.
 
-Cuando los datos no son válidos (un correo incorrecto, un ID que no existe, seguir el propio canal),
-el servicio responde con el código HTTP **400** y un mensaje explicativo.
+## Consideraciones
 
-## Visión del futuro
+La base de datos SQLite se utiliza para almacenar la información del sistema. Las operaciones de la aplicación se gestionan mediante los servicios de la capa de aplicación, que son utilizados tanto por la interfaz de consola como por la API REST.
 
+---
+
+**Repositorio:** https://github.com/mateoscudero/Velzinger
