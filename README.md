@@ -1,7 +1,7 @@
 # VELZINGER – Sistema de Gestión de Streaming de Videojuegos
 
-## Evaluación en Contacto con el Docente
-# El impacto de las nuevas tecnologías en la sociedad: visualización del futuro
+# Evaluación en Contacto con el Docente
+## El impacto de las nuevas tecnologías en la sociedad: visualización del futuro
 
 ### Datos del grupo
 
@@ -11,17 +11,19 @@
 - Justin Enrique Velásquez Lino
 
 **Materia:** Programación Orientada a Objetos
+
 **Fecha:** 13 de diciembre de 2026
 
 ---
 
 ## Objetivo del programa
 
-Gestionar una plataforma de streaming de videojuegos: usuarios, videojuegos, canales,
-transmisiones y seguimientos. El sistema se puede usar de dos formas:
+Aprender a utilizar el lenguaje de programación Go mediante el desarrollo de un sistema de gestión
+de streaming de videojuegos aplicando programación orientada a objetos, una base de datos SQLite
+y servicios web que serializan la información en formato JSON.
 
-- Como **servicios web (REST)** que responden en formato **JSON**.
-- Como **menú por consola**.
+**servicios web (REST)** que responden en formato **JSON**.
+**menú por consola**.
 
 Ambas formas usan la misma base de datos y reutilizan los mismos servicios con las reglas de negocio.
 
