@@ -89,8 +89,7 @@ VELZINGER/
 `````
 `````
 `````
-
-### Responsabilidad de cada capa
+## Responsabilidad de cada capa
 
 - **domain:** contiene las entidades, sus atributos, validaciones, reglas y errores del dominio.
 - **application:** contiene los servicios y casos de uso que coordinan las operaciones del sistema.
