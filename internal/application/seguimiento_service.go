@@ -9,6 +9,7 @@ import (
 type SeguimientoRepository interface {
 	Guardar(s *domain.Seguimiento) error
 	ListarPorUsuario(idUsuario int) ([]*domain.Seguimiento, error)
+	Listar() ([]*domain.Seguimiento, error)
 	Eliminar(idUsuario, idCanal int) error
 }
 
@@ -44,6 +45,11 @@ func (s *SeguimientoService) Seguir(idUsuario, idCanal int) error {
 
 func (s *SeguimientoService) ListarPorUsuario(idUsuario int) ([]*domain.Seguimiento, error) {
 	return s.repo.ListarPorUsuario(idUsuario)
+}
+
+// Listar devuelve todos los seguimientos de todos los usuarios.
+func (s *SeguimientoService) Listar() ([]*domain.Seguimiento, error) {
+	return s.repo.Listar()
 }
 
 func (s *SeguimientoService) DejarDeSeguir(idUsuario, idCanal int) error {

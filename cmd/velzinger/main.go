@@ -2,11 +2,13 @@ package main
 
 import (
 	"fmt"
+	"net/http"
 	"os"
 
 	"velzinger/internal/application"
 	"velzinger/internal/infrastructure/database"
 	"velzinger/internal/presentation"
+	"velzinger/internal/presentation/api"
 )
 
 func main() {
@@ -29,14 +31,27 @@ func main() {
 	transmisionRepo := database.NuevoTransmisionRepo(db)
 	seguimientoRepo := database.NuevoSeguimientoRepo(db)
 
-	// Servicios (aplicación): reciben los repositorios a través de interfaces
+	// Servicios (aplicación)
 	usuarios := application.NuevoUsuarioService(usuarioRepo)
 	videojuegos := application.NuevoVideojuegoService(videojuegoRepo)
 	canales := application.NuevoCanalService(canalRepo, usuarioRepo)
 	transmisiones := application.NuevoTransmisionService(transmisionRepo, canalRepo, videojuegoRepo)
 	seguimientos := application.NuevoSeguimientoService(seguimientoRepo, usuarioRepo, canalRepo)
 
-	// Presentación
-	app := presentation.NuevaApp(os.Stdin, usuarios, videojuegos, canales, transmisiones, seguimientos)
-	app.Ejecutar()
+	// Si escribes "consola" al ejecutar, se abre el menú de antes.
+	if len(os.Args) > 1 && os.Args[1] == "consola" {
+		app := presentation.NuevaApp(os.Stdin, usuarios, videojuegos, canales, transmisiones, seguimientos)
+		app.Ejecutar()
+		return
+	}
+
+	// Si no, se enciende el servidor de servicios web.
+	servidor := api.Nueva(usuarios, videojuegos, canales, transmisiones, seguimientos)
+	fmt.Println("Servidor VELZINGER activo. Abre en el navegador:")
+	fmt.Println("  Inicio:        http://localhost:8080")
+	fmt.Println("  Usuarios:      http://localhost:8080/usuarios")
+	fmt.Println("  Videojuegos:   http://localhost:8080/videojuegos")
+	fmt.Println("  Canales:       http://localhost:8080/canales")
+	fmt.Println("  Transmisiones: http://localhost:8080/transmisiones")
+	http.ListenAndServe(":8080", servidor.Rutas())
 }

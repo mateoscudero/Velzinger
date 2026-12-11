@@ -46,6 +46,27 @@ func (r *SeguimientoRepoSQLite) ListarPorUsuario(idUsuario int) ([]*domain.Segui
 	return lista, traducir(rows.Err())
 }
 
+// Listar devuelve los seguimientos de todos los usuarios.
+func (r *SeguimientoRepoSQLite) Listar() ([]*domain.Seguimiento, error) {
+	rows, err := r.db.Query(
+		`SELECT id_seguimiento, id_usuario, id_canal, fecha_seguimiento FROM seguimientos ORDER BY id_seguimiento`)
+	if err != nil {
+		return nil, traducir(err)
+	}
+	defer rows.Close()
+
+	var lista []*domain.Seguimiento
+	for rows.Next() {
+		var id, idUsuario, idCanal int
+		var fecha sql.NullString
+		if err := rows.Scan(&id, &idUsuario, &idCanal, &fecha); err != nil {
+			return nil, traducir(err)
+		}
+		lista = append(lista, domain.ReconstruirSeguimiento(id, idUsuario, idCanal, fecha.String))
+	}
+	return lista, traducir(rows.Err())
+}
+
 func (r *SeguimientoRepoSQLite) Eliminar(idUsuario, idCanal int) error {
 	return unaFila(r.db.Exec(
 		`DELETE FROM seguimientos WHERE id_usuario = ? AND id_canal = ?`, idUsuario, idCanal))
