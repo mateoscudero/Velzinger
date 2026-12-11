@@ -285,7 +285,3 @@ El detector de condiciones de carrera también se ejecutó mediante la opción `
 ## Consideraciones
 
 La base de datos SQLite se utiliza para almacenar la información del sistema. Las operaciones de la aplicación se gestionan mediante los servicios de la capa de aplicación, que son utilizados tanto por la interfaz de consola como por la API REST.
-
----
-
-**Repositorio:** https://github.com/mateoscudero/Velzinger
