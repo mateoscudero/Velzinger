@@ -85,10 +85,8 @@ VELZINGER/
 ├── go.mod
 ├── go.sum
 ├── README.md
-└── .gitignore
-`````
-`````
-`````
+└── .gitignore 
+```
 ## Responsabilidad de cada capa
 
 - **domain:** contiene las entidades, sus atributos, validaciones, reglas y errores del dominio.
@@ -223,7 +221,8 @@ Verifican el comportamiento de las entidades y sus reglas de negocio, incluyendo
 Ubicación:
 
 ```text
-```internal/infrastructure/database/pruebasintegracion_test.go
+internal/infrastructure/database/pruebasintegracion_test.go
+```
 
 Comprueban la interacción entre los componentes del sistema y la base de datos SQLite, verificando operaciones de persistencia.
 
@@ -246,7 +245,6 @@ internal/pruebas-de-aceptacion/concurrencia_test.go
 ```
 
 Comprueban el comportamiento del registro de usuarios ante solicitudes concurrentes. Se prueban registros simultáneos con correos diferentes y el intento de registrar varias veces un mismo correo.
-
 ### Ejecutar las pruebas
 
 Para ejecutar todas las pruebas:
