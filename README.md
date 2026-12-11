@@ -86,8 +86,6 @@ VELZINGER/
 ├── go.sum
 ├── README.md
 
-gi
-
 ### Responsabilidad de cada capa
 
 - **domain:** contiene las entidades, sus atributos, validaciones, reglas y errores del dominio.
